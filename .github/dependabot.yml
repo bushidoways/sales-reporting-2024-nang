@@ -1,0 +1,8 @@
+# Versi dependency dikunci (==) supaya hasil analisis bisa direproduksi.
+# Dependabot membuka PR otomatis tiap minggu kalau ada versi baru / perbaikan keamanan.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"

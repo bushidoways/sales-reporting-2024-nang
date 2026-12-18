@@ -1,4 +1,4 @@
-pandas
-numpy
-matplotlib
-openpyxl
+pandas==3.1.2
+numpy==2.4.6
+matplotlib==3.11.2
+openpyxl==3.1.5
