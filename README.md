@@ -113,7 +113,8 @@ The top 10 products bring in only **8.9%** of revenue, and it takes **49% of the
 
 ```
 data_sample/   dummy sample data
-src/           reusable code: loading, metrics, charts
+src/           reusable code: loading + validation, metrics, charts
+tests/         self-check on a deliberately messy export
 notebooks/     walkthrough notebook
 reports/       generated tables and charts
 ```
@@ -122,6 +123,8 @@ reports/       generated tables and charts
 pip install -r requirements.txt
 python src/run_analysis.py --input data_sample/sample_sales_reporting_2024_anonymized.csv --out reports
 ```
+
+The script also runs on other exports: it maps common English and Indonesian headers (`--map` for the rest), checks data quality first, and writes `report.md` and `validation.csv` next to the tables and charts. `SKILL.md` packages it as an agent skill. Self-check: `python tests/check_skill.py`.
 
 ## Tools
 
