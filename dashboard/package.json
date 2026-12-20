@@ -1,0 +1,25 @@
+{
+  "name": "sales-reporting-2024-dashboard",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "[ -d node_modules/.bin ] || bun install || npm install",
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "prebuild": "[ -d node_modules/.bin ] || bun install || npm install",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prelint": "[ -d node_modules/.bin ] || bun install || npm install",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts",
+    "sync-data": "tsx scripts/sync-data.ts"
+  },
+  "dependencies": {
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}

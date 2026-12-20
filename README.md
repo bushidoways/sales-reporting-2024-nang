@@ -117,6 +117,7 @@ src/           sales_report.py (the whole skill in one file) + thin modules for 
 tests/         self-check on a deliberately messy export
 notebooks/     walkthrough notebook
 reports/       generated tables and charts
+dashboard/     interactive HTML dashboard (Vite + TypeScript), see dashboard/README.md
 ```
 
 ```bash
