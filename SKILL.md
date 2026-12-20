@@ -1,6 +1,26 @@
 ---
 name: sales-report
 description: Turns a sales export (CSV or Excel, one row per order line) into a checked monthly sales report with MoM and YoY growth, channel mix, top products and charts. Use when the user shares a sales, orders or transactions file and asks for a sales summary, monthly report, revenue trend, channel breakdown or "how did we do". Checks data quality first (duplicates, unreadable dates, negative or non-numeric amounts, empty fields) and reports what it found before any numbers.
+summary: Turn a CSV or Excel order export into a checked monthly sales report with data-quality flags, MoM and YoY growth, channel mix, top products and charts.
+version: 1.1.0
+tags:
+  - sales-report
+  - ecommerce
+  - retail-analytics
+  - kpi
+  - pandas
+keywords:
+  - monthly sales report
+  - revenue trend
+  - channel mix
+  - month over month
+  - year over year
+  - data quality check
+use_cases:
+  - Monthly sales summary from a marketplace or POS export
+  - Check a sales file for duplicates and bad dates before reporting
+  - Compare revenue by sales channel
+  - Find which products carry most of the revenue
 ---
 
 # Sales report
@@ -25,15 +45,17 @@ Amounts may be plain numbers or text like `Rp 1.250.000`. Slash dates like `05/1
 
 ## 2. Run it
 
+The script is `sales_report.py`, bundled with this skill (in the GitHub repo it is `src/sales_report.py`). It is one self-contained file. It needs Python 3.10+ with pandas, numpy, matplotlib and openpyxl; if any is missing, install them first:
+
 ```bash
-pip install -r requirements.txt
-python src/run_analysis.py --input <file> --out <output folder>
+pip install pandas numpy matplotlib openpyxl
+python sales_report.py --input <file> --out <output folder>
 ```
 
 If it stops with `Missing required columns`, the error lists the headers it found. Pick the matching ones and rerun with `--map`, for example:
 
 ```bash
-python src/run_analysis.py --input orders.xlsx --out out --map "Tgl Bayar=Date,No Resi=Order#"
+python sales_report.py --input orders.xlsx --out out --map "Tgl Bayar=Date,No Resi=Order#"
 ```
 
 If no header plausibly matches a required column, ask the user which column holds it. Do not guess between two candidates.
