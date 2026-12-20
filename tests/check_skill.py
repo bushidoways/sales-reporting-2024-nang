@@ -1,6 +1,7 @@
 """Self-check for the sales-report skill. Run: python tests/check_skill.py"""
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -56,9 +57,16 @@ def main() -> None:
         except ValueError:
             pass
 
+        # The packaged script must run on its own (Agensi runs each bundled script alone from a temp
+        # file), so copy it out of the repo first; also check the old entry point still works.
+        alone = tmp / "alone"
+        alone.mkdir()
+        shutil.copy(ROOT / "src" / "sales_report.py", alone / "sales_report.py")
         out = tmp / "out"
-        subprocess.run([sys.executable, str(ROOT / "src" / "run_analysis.py"), "--input",
+        subprocess.run([sys.executable, str(alone / "sales_report.py"), "--input",
                         str(tmp / "export_kotor.csv"), "--out", str(out)], check=True, capture_output=True)
+        subprocess.run([sys.executable, str(ROOT / "src" / "run_analysis.py"), "--input",
+                        str(tmp / "export_kotor.csv"), "--out", str(tmp / "out_legacy")], check=True, capture_output=True)
         m = pd.read_csv(out / "monthly_kpis.csv", parse_dates=["Month"])
         dec = m[m["Month"] == "2024-12-01"].iloc[0]
         assert abs(dec["effective_discount_rate"] - 0.464) < 0.001, dec["effective_discount_rate"]
